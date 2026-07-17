@@ -6,6 +6,8 @@ import org.belenits.counsellormanagementapp.dto.EnquiryDto;
 import org.belenits.counsellormanagementapp.dto.FilterRequestDto;
 import org.belenits.counsellormanagementapp.response.ApiResponse;
 import org.belenits.counsellormanagementapp.service.EnquiryService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,9 +45,39 @@ public class EnquiryController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<ApiResponse<List<EnquiryDto>>> getAllEnquiries() {
+    public ResponseEntity<ApiResponse<List<EnquiryDto>>> getAllEnquiries(@RequestParam (required = false,defaultValue = "1") Integer pageNo,
+                                                                         @RequestParam(required = false,defaultValue = "2") Integer pageSize,
+                                                                         @RequestParam(required = false,defaultValue = "enqId") String sortBy,
+                                                                         @RequestParam(required = false,defaultValue = "ASC") String sortDir) {
         log.info("Fetching all enquiries");
-        List<EnquiryDto> enquiries = enquiryService.getAllEnquiries();
+        Sort sort=null;
+        if(sortDir.equalsIgnoreCase("ASC")){
+            sort=Sort.by(sortBy).ascending();
+        }else{
+            sort=Sort.by(sortBy).descending();
+        }
+        List<EnquiryDto> enquiries = enquiryService.getAllEnquiries(PageRequest.of(pageNo-1,pageSize,sort));
+        ApiResponse<List<EnquiryDto>> response = new ApiResponse<>();
+        response.setStatus(200);
+        response.setMessage("Enquiries fetched successfully");
+        response.setData(enquiries);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/counsellor/{Id}")
+    public ResponseEntity<ApiResponse<List<EnquiryDto>>> getEnquiriesByCounsellor(@PathVariable Integer Id,
+                                                                                  @RequestParam (required = false,defaultValue = "1") Integer pageNo,
+                                                                                  @RequestParam(required = false,defaultValue = "2") Integer pageSize,
+                                                                                  @RequestParam(required = false,defaultValue = "enqId") String sortBy,
+                                                                                  @RequestParam(required = false,defaultValue = "ASC") String sortDir) {
+        log.info("Fetching enquiries for counsellor with ID: {}", Id);
+        Sort sort=null;
+        if(sortDir.equalsIgnoreCase("ASC")){
+            sort=Sort.by(sortBy).ascending();
+        }else{
+            sort=Sort.by(sortBy).descending();
+        }
+        List<EnquiryDto> enquiries = enquiryService.getAllEnquiries(Id, PageRequest.of(pageNo-1,pageSize,sort));
         ApiResponse<List<EnquiryDto>> response = new ApiResponse<>();
         response.setStatus(200);
         response.setMessage("Enquiries fetched successfully");
@@ -54,9 +86,19 @@ public class EnquiryController {
     }
 
     @PostMapping("/filter")
-    public ResponseEntity<ApiResponse<List<EnquiryDto>>> filterEnquiries(@RequestBody FilterRequestDto filterDto) {
+    public ResponseEntity<ApiResponse<List<EnquiryDto>>> filterEnquiries(@RequestBody FilterRequestDto filterDto,
+                                                                         @RequestParam (required = false,defaultValue = "1") Integer pageNo,
+                                                                         @RequestParam(required = false,defaultValue = "2") Integer pageSize,
+                                                                         @RequestParam(required = false,defaultValue = "enqId") String sortBy,
+                                                                         @RequestParam(required = false,defaultValue = "ASC") String sortDir) {
         log.info("Filtering enquiries with criteria: {}", filterDto);
-        List<EnquiryDto> enquiries = enquiryService.filter(filterDto);
+        Sort sort=null;
+        if(sortDir.equalsIgnoreCase("ASC")){
+            sort=Sort.by(sortBy).ascending();
+        }else{
+            sort=Sort.by(sortBy).descending();
+        }
+        List<EnquiryDto> enquiries = enquiryService.filter(filterDto, PageRequest.of(pageNo-1,pageSize,sort));
         ApiResponse<List<EnquiryDto>> response = new ApiResponse<>();
         response.setStatus(200);
         response.setMessage("Enquiries filtered successfully");

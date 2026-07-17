@@ -16,6 +16,8 @@ import org.belenits.counsellormanagementapp.repository.CourseRepository;
 import org.belenits.counsellormanagementapp.repository.EnquiryRepository;
 import org.belenits.counsellormanagementapp.service.CounsellorService;
 import org.belenits.counsellormanagementapp.service.EnquiryService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -74,19 +76,19 @@ public class EnquiryServiceImpl implements EnquiryService {
     }
 
     @Override
-    public List<EnquiryDto> getAllEnquiries() {
+    public List<EnquiryDto> getAllEnquiries(Pageable pageable) {
         log.info("Fetching all enquiries");
-        List<Enquiry> enquiries = enquiryRepository.findAll();
+        List<Enquiry> enquiries = enquiryRepository.findAll(pageable).getContent();
         return enquiries.stream().map(enquiryMapper::convertToDto).collect(Collectors.toList());
     }
 
     @Override
-    public List<EnquiryDto> getAllEnquiries(Integer counsellorId) {
+    public List<EnquiryDto> getAllEnquiries(Integer counsellorId, Pageable pageable) {
         log.info("Fetching all enquiries for counsellor ID {}", counsellorId);
         if (counsellorId == null || counsellorId <= 0) {
             throw new IllegalArgumentException("Counsellor ID must be valid");
         }
-        List<Enquiry> enquiries = enquiryRepository.findAllEnquiriesByCounsellorCounsellorId(counsellorId);
+        List<Enquiry> enquiries = enquiryRepository.findAllEnquiriesByCounsellorCounsellorId(counsellorId, pageable).getContent();
         return enquiries.stream().map(enquiryMapper::convertToDto).collect(Collectors.toList());
     }
 
@@ -126,15 +128,15 @@ public class EnquiryServiceImpl implements EnquiryService {
     }
 
     @Override
-    public List<EnquiryDto> filter(FilterRequestDto filterDto) {
+    public List<EnquiryDto> filter(FilterRequestDto filterDto, Pageable pageable) {
         log.info("Filtering enquiries with filter: {}", filterDto);
 
         List<Enquiry> enquiries;
 
         if (filterDto.getCounsellorId() != null) {
-            enquiries = enquiryRepository.findAllEnquiriesByCounsellorCounsellorId(filterDto.getCounsellorId());
+            enquiries = enquiryRepository.findAllEnquiriesByCounsellorCounsellorId(filterDto.getCounsellorId(),pageable).getContent();
         } else {
-            enquiries = enquiryRepository.findAll();
+            enquiries = enquiryRepository.findAll(pageable).getContent();
         }
 
         if (filterDto.getStatus() != null) {

@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class CounsellorManagementAppApplication {
 
     public static void main(String[] args) {
+
         SpringApplication.run(CounsellorManagementAppApplication.class, args);
     }
 

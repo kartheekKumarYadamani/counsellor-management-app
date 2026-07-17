@@ -3,6 +3,8 @@ package org.belenits.counsellormanagementapp.repository;
 import org.belenits.counsellormanagementapp.entity.CourseMode;
 import org.belenits.counsellormanagementapp.entity.Enquiry;
 import org.belenits.counsellormanagementapp.entity.Status;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -13,20 +15,13 @@ public interface EnquiryRepository extends JpaRepository<Enquiry,Integer> {
 
     long countByCounsellorCounsellorId(Integer counsellorId);
 
-    long countByCounsellorCounsellorIdAndStatus(Integer counsellorId,
-                                                Status status);
+    long countByCounsellorCounsellorIdAndStatus(Integer counsellorId, Status status);
 
-    List<Enquiry> findByCounsellorCounsellorIdAndStatus(
-            Integer counsellorId,
-            Status status);
+    List<Enquiry> findByCounsellorCounsellorIdAndStatus(Integer counsellorId, Status status);
 
-    List<Enquiry> findByCounsellorCounsellorIdAndCourseMode(
-            Integer counsellorId,
-            CourseMode courseMode);
+    List<Enquiry> findByCounsellorCounsellorIdAndCourseMode(Integer counsellorId, CourseMode courseMode);
 
-    List<Enquiry> findByCounsellorCounsellorIdAndCoursesId(
-            Integer counsellorId,
-            Integer courseId);
+    List<Enquiry> findByCounsellorCounsellorIdAndCoursesId(Integer counsellorId, Integer courseId);
 
-    List<Enquiry> findAllEnquiriesByCounsellorCounsellorId(Integer counsellorId);
+    Page<Enquiry> findAllEnquiriesByCounsellorCounsellorId(Integer counsellorId, Pageable pageable);
 }

@@ -11,6 +11,8 @@ import org.belenits.counsellormanagementapp.entity.Counsellor;
 import org.belenits.counsellormanagementapp.exception.EmailNotFoundException;
 import org.belenits.counsellormanagementapp.repository.CounsellorRepository;
 import org.belenits.counsellormanagementapp.service.CounsellorService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -90,9 +92,9 @@ public class CounsellorServiceImpl implements CounsellorService {
     }
 
     @Override
-    public List<CounsellorDto> getAllCounsellors() {
+    public List<CounsellorDto> getAllCounsellors(Pageable pageable) {
 
-        return counsellorRepository.findAll().stream()
+        return counsellorRepository.findAll(pageable).getContent().stream()
                 .map(counsellorMapper::convertToDto).toList();
 
     }
