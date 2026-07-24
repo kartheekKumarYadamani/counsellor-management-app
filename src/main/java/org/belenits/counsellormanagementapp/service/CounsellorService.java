@@ -11,7 +11,7 @@ public interface CounsellorService {
 
     CounsellorDto register(RegisterRequestDto dto);
 
-    CounsellorDto login(LoginRequestDto dto);
+    String login(LoginRequestDto dto);
 
     CounsellorDto getCounsellorById(Integer id);
 

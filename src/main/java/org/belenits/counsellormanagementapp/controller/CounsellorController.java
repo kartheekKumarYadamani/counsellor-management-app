@@ -39,10 +39,10 @@ public class CounsellorController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<CounsellorDto>> loginCounsellor(@RequestBody LoginRequestDto loginRequestDto) {
+    public ResponseEntity<ApiResponse<String>> loginCounsellor(@RequestBody LoginRequestDto loginRequestDto) {
         log.info("Logging in counsellor with email: {}", loginRequestDto.getEmail());
-        CounsellorDto loggedInCounsellor = counsellorService.login(loginRequestDto);
-        ApiResponse<CounsellorDto> response = new ApiResponse<>();
+        String loggedInCounsellor = counsellorService.login(loginRequestDto);
+        ApiResponse<String> response = new ApiResponse<>();
         response.setStatus(200);
         response.setMessage("Counsellor logged in successfully");
         response.setData(loggedInCounsellor);

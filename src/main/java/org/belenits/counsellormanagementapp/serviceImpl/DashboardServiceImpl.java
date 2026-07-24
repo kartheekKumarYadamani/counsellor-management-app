@@ -9,8 +9,6 @@ import org.belenits.counsellormanagementapp.response.DashboardResponse;
 import org.belenits.counsellormanagementapp.service.DashboardService;
 import org.springframework.stereotype.Service;
 
-import static org.apache.logging.log4j.ThreadContext.isEmpty;
-
 @Service
 @RequiredArgsConstructor
 @Slf4j

@@ -16,7 +16,6 @@ import org.belenits.counsellormanagementapp.repository.CourseRepository;
 import org.belenits.counsellormanagementapp.repository.EnquiryRepository;
 import org.belenits.counsellormanagementapp.service.CounsellorService;
 import org.belenits.counsellormanagementapp.service.EnquiryService;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
